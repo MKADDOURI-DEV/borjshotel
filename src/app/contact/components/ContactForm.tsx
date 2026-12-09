@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Send, Loader2, CheckCircle } from 'lucide-react';
+import { waLink } from '@/lib/config';
 
 interface ContactFormData {
   nom: string;
@@ -30,10 +31,16 @@ export default function ContactForm() {
     reset,
   } = useForm<ContactFormData>();
 
-  // BACKEND INTEGRATION: Replace with actual API call to send contact message
-  const onSubmit = async (data: ContactFormData) => {
-    await new Promise((resolve) => setTimeout(resolve, 1400));
-    console.log('Contact form data:', data);
+  // Envoi via WhatsApp : ouvre WhatsApp avec le message pré-rempli (synchrone, pour éviter le blocage des popups)
+  const onSubmit = (data: ContactFormData) => {
+    const text =
+      `Nouveau message depuis le site Borjs Hotel\n\n` +
+      `Nom : ${data.nom}\n` +
+      `Email : ${data.email}\n` +
+      `Téléphone : ${data.telephone || '-'}\n` +
+      `Sujet : ${data.sujet}\n\n` +
+      `Message : ${data.message}`;
+    window.open(waLink(text), '_blank', 'noopener,noreferrer');
     setSubmitted(true);
     reset();
   };
@@ -44,15 +51,15 @@ export default function ContactForm() {
         <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-5">
           <CheckCircle size={32} className="text-green-600" />
         </div>
-        <h3 className="text-2xl font-bold text-foreground mb-3">Message envoyé !</h3>
+        <h3 className="text-2xl font-bold text-foreground mb-3">Redirection vers WhatsApp</h3>
         <p className="text-muted-foreground text-base mb-6">
-          Merci pour votre message. Notre équipe vous répondra dans les plus brefs délais.
+          WhatsApp s&apos;est ouvert avec votre message pré-rempli : appuyez sur Envoyer dans WhatsApp pour le transmettre à notre équipe.
         </p>
         <button
           onClick={() => setSubmitted(false)}
           className="btn-primary"
         >
-          Envoyer un autre message
+          Écrire un autre message
         </button>
       </div>
     );
@@ -187,7 +194,7 @@ export default function ContactForm() {
           ) : (
             <>
               <Send size={17} />
-              Envoyer le message
+              Envoyer via WhatsApp
             </>
           )}
         </button>

@@ -40,6 +40,10 @@ export const SOCIAL_LINKS = {
 
 export const WHATSAPP_NUMBER = '212666262244';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+/** Lien WhatsApp avec message pré-rempli. */
+export const waLink = (text: string) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 export const MOBILE_DISPLAY = '06 66 26 22 44';
 
 /** Salle de réunion : ajouter ici les photos et infos quand elles seront fournies. */
